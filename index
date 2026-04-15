@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Faux's Demonic Pact League Guide - Checklist</title>
+<style>
+  :root {
+    --bg: #1a1814;
+    --panel: #25221c;
+    --panel-alt: #2d2a23;
+    --border: #4a4336;
+    --text: #e8dfc8;
+    --muted: #9a9078;
+    --accent: #d4a84b;
+    --accent-hover: #f0c060;
+    --done: #5a8a4a;
+    --done-bg: #2a3a26;
+    --section: #c97a3a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 20px;
+    line-height: 1.5;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+  h1 {
+    color: var(--accent);
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 5px;
+  }
+  .subtitle { color: var(--muted); margin-bottom: 20px; font-size: 0.95em; }
+  .controls {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .progress-text { font-weight: bold; color: var(--accent); }
+  .progress-bar {
+    flex: 1;
+    min-width: 150px;
+    height: 10px;
+    background: var(--bg);
+    border-radius: 5px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--done), var(--accent));
+    width: 0%;
+    transition: width 0.3s;
+  }
+  button {
+    background: var(--panel-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+  }
+  button:hover { background: var(--border); color: var(--accent-hover); }
+  h2 {
+    color: var(--section);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+    margin-top: 30px;
+    font-size: 1.2em;
+  }
+  .note {
+    background: var(--panel);
+    border-left: 3px solid var(--accent);
+    padding: 10px 14px;
+    margin: 14px 0;
+    border-radius: 0 4px 4px 0;
+    font-size: 0.92em;
+    color: var(--muted);
+  }
+  .note strong { color: var(--text); }
+  ul.tasks { list-style: none; padding: 0; margin: 0; }
+  li.task {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin: 4px 0;
+    padding: 8px 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  li.task:hover { background: var(--panel-alt); }
+  li.task.done {
+    background: var(--done-bg);
+    border-color: var(--done);
+    opacity: 0.6;
+  }
+  li.task.done .task-text {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  input[type="checkbox"] {
+    margin-top: 4px;
+    cursor: pointer;
+    accent-color: var(--accent);
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+  .task-text { flex: 1; }
+  .footer { color: var(--muted); text-align: center; margin: 30px 0 10px; font-size: 0.9em; }
+  details { margin: 14px 0; background: var(--panel); border: 1px solid var(--border); border-radius: 4px; padding: 8px 12px; }
+  details summary { cursor: pointer; color: var(--accent); font-weight: bold; }
+  details ul { margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Faux's Demonic Pact League Guide</h1>
+  <div class="subtitle">3,300+ points · 181 tasks · Progress saves automatically</div>
+
+  <div class="controls">
+    <span class="progress-text"><span id="done-count">0</span> / <span id="total-count">0</span></span>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <button onclick="resetAll()">Reset</button>
+    <button onclick="toggleDone()">Hide Done</button>
+  </div>
+
+  <div class="note">
+    <strong>Faux's relics:</strong> Endless Harvest, Woodsman, Evil Eye, Butler's Bell, Larcenist, Culling Spree, Reload: Soul Harvest, Minion.
+    The guide leans on these — adjust if your relics differ. Item quantities (especially early coins) matter, so don't over-buy.
+  </div>
+
+  <h2>Setup &amp; Varlamore Start</h2>
+  <ul class="tasks" id="tasks"></ul>
+
+  <h2>Aldarin (Vineyard &amp; Crafting Money-maker)</h2>
+  <ul class="tasks"></ul>
+
+  <h2>Sunset Coast &amp; Civitas Illa Fortis</h2>
+  <ul class="tasks"></ul>
+
+  <h2>Aubernvale (Forestry)</h2>
+  <ul class="tasks"></ul>
+
+  <details>
+    <summary>Endless Harvest / Woodsman optional block (skip if not running these relics)</summary>
+    <ul class="tasks"></ul>
+  </details>
+
+  <h2>Tal Teklan</h2>
+  <ul class="tasks"></ul>
+
+  <h2>Bird Catching (skip if not Woodsman)</h2>
+  <ul class="tasks"></ul>
+
+  <h2>Kastori (Fishing)</h2>
+  <ul class="tasks"></ul>
+
+  <h2>Gloomthorn &amp; Yama's Lair</h2>
+  <ul class="tasks"></ul>
+
+  <h2>Aldarin Round 2 (Construction &amp; Crafting)</h2>
+  <ul class="tasks"></ul>
+
+  <h2>Cam Torum &amp; Back to Varlamore</h2>
+  <ul class="tasks"></ul>
+
+  <h2>Civitas Farming, Mining &amp; Combat Loop</h2>
+  <ul class="tasks"></ul>
+
+  <h2>Stonecutter Outpost (Mining &amp; Smithing)</h2>
+  <ul class="tasks"></ul>
+
+  <h2>Civitas Smithing &amp; Thieving</h2>
+  <ul class="tasks"></ul>
+
+  <h2>Puro Puro (skip if Hunter under 17 / not Woodsman)</h2>
+  <ul class="tasks"></ul>
+
+  <h2>Aldarin Thieving &amp; Magic</h2>
+  <ul class="tasks"></ul>
+
+  <h2>Karamja</h2>
+  <ul class="tasks"></ul>
+
+  <h2>Shilo &amp; Brimhaven</h2>
+  <ul class="tasks"></ul>
+
+  <h2>Tai Bwo Wannai &amp; Wrap-up</h2>
+  <ul class="tasks"></ul>
+
+  <div class="note">
+    <strong>3,300+ points · 181 tasks complete.</strong> Whenever you get downtime, complete lobster, tuna, and swordfish fishing tasks — they take longer than you'd expect but pay good points.
+    Next steps: Karamja easy diary, explore your unlocked zones, work toward Demonic Pact unlocks and overhead prayers. Hunter contracts and blessed bone mining are both great for the 43 Prayer grind. Safespot blue dragons in the Dragon Nest for bone shards too.
+  </div>
+
+  <details>
+    <summary>Hunter Contracts notes (early contract rush BEFORE unlocking Karamja)</summary>
+    <ul class="tasks"></ul>
+  </details>
+
+  <div class="footer">Wear your pink skirt proudly. 🌸</div>
+</div>
+
+<script>
+const sections = [
+  // Setup & Varlamore Start
+  [
+    "Open the Leagues Menu and complete the Leagues Tutorial",
+    "Claim first relic (Endless Harvest recommended). Turn off auto-bank for now",
+    "Toggle Run off and back on",
+    "Pickpocket a Citizen to level 5 Thieving",
+    "Go inside house to the east, fill bucket at water pump",
+    "Run north and pet Renu",
+    "Bow emote near Renu",
+    "Travel with bird (Quetzal) to anywhere",
+    "Home teleport (may put you in Yama's lair — leave back to Varlamore)",
+    "Run west and attack dummy to level 8 Attack",
+    "Run to the Bazaar (market) and cry near a child",
+    "Thieve a full inventory of Cakes (need 14+)",
+    "Run northwest to General Store and sell cakes 1 AT A TIME for max gp (need 260+ gp)",
+    "Buy 1 knife, 1 chisel, 1 spade, 2 bird snares",
+    "Run south to clothing shop. Buy PINK SKIRT, Brown Apron, Red Cape (red cape 2gp, others 32gp)",
+    "Run straight south of general store to southern Varlamore wall — kill rat with bow",
+    "Run east to altar and Salute next to Statue of Quoatlos (southern)",
+    "At the Altar, activate Thick Skin",
+    "Run east, pet Xolo outside near Bird Bath",
+    "Drink from Bird Bath",
+    "Chop (or punch) 2 trees (Barb should get 15+ WC here)",
+    "Burn 1 log; fletch 1 log into arrow shafts",
+    "Run to east bank — deposit all, withdraw coins",
+    "Enter Colosseum, run north and talk to gladiator",
+    "Exit, run north, talk to Port master (Sailing)",
+    "Run west and buy 10 buckets of sand, 10 soda ash, glassblowing pipe",
+    "Run south to furnace, make 10 molten glass, deposit at bank",
+    "Run back to charter, buy 10 more buckets of sand and 10 soda ash",
+    "Return to furnace, make 10 more molten glass, blow all into oil lanterns for 20 Crafting",
+    "Run to bank — deposit oil lanterns; withdraw empty bucket of water (keep bucket), air & mind runes, dramen staff (equip), spade, pot",
+    "Run west to crafting shop and buy shears",
+    "Run south of Varlamore from the bank — pick 6 cabbage (drop)",
+    "Kill 1 chicken and pick up bone",
+    "Run just south of cabbage field and Sit emote by the cabbage (near dogs)",
+    "Run west, pick sweetcorn (drop)",
+    "Give Molossus bones (north/northwest of sweetcorn)",
+    "Run west, pick and eat 1 onion",
+    "Run west, pick 6 wheat (keep 1, drop 5)",
+    "Make flour at the windmill to the west (can drop flour)",
+    "Run northwest to Ortus farm, pick 6 potatoes (drop)",
+    "Buy rake from Harminia (farming patch) and rake the flower patch",
+    "Run north and milk Dairy Buffalo",
+    "Run west and shear 1 alpaca",
+    "Run southeast to fairy ring → Zanaris",
+    "Kill cow, pick up cowhide, bury bones",
+    "Claim slayer task from Chaeldar",
+    "Fairy ring to Aldarin (CKQ)"
+  ],
+  // Aldarin Vineyard & Crafting
+  [
+    "Run south, speak to Vineyard Foreman (near big wine vats), ask if he needs help",
+    "Search the grape vineyards for 4 shimmering grape vines (Vineyard Helper plugin helps)",
+    "Speak to Vineyard Foreman to turn in; destroy grape barrel",
+    "Run east to bank — deposit all; withdraw coins (25+ gp), chisel",
+    "(If you forgot earlier) buy chisel at General Store to the north",
+    "Run to crafting shop (northeast of bank)",
+    "Money making: buy uncut sapphires, cut, sell 1 at a time (~7x gp). Upgrade to emeralds/rubies. Stay until ~50k gp",
+    "When done, buy 3 sapphires, emeralds, rubies for later",
+    "Run east to charters — buy 5 raw rabbit, tyras helm, bucket, tinderbox",
+    "Cook rabbit at range southwest, eat once you get a cooked one (buy more if you failed)",
+    "Kill a seagull",
+    "Travel at Antonia to Sunset Coast (don't charter)"
+  ],
+  // Sunset Coast & Civitas Illa Fortis
+  [
+    "Buy torch in General Store, light torch and drop torch/tinderbox",
+    "Fill bucket at sand pit (north), drop sand",
+    "Run to Fishing Shop (southeast — check map). Buy 1,000 feathers and big net",
+    "Charter to Civitas Illa Fortis",
+    "Buy 15 pineapples from charter, bank them",
+    "Run south to pond ('Park' on map). Fish until casket, old boot, and house key (house key is 1/10, can come back later)",
+    "Run northwest to bar — buy 1 cup of tea, 1 Moon-lite, 1 stew, 1 jug of wine",
+    "Drink Moon-lite and jug of wine",
+    "Run southwest and buy POH",
+    "Run southeast to mace shop, buy steel mace",
+    "Run to Civitas Bazaar and thieve from citizen 10 times without failing",
+    "Buy 1 silk from silk trader and sell it back",
+    "Run west near west bank — give Oli a stew",
+    "Run to Quetzal (Renu), bird to Aubernvale (top left)"
+  ],
+  // Aubernvale Forestry
+  [
+    "Drink cup of tea",
+    "Run south to bank — deposit steel mace, big net, tyras helm, bucket; withdraw axe, knife, cowhide, wool",
+    "Run south to staff shop, buy Air and Fire staff (equip)",
+    "Run west to Axe shop, buy Steel, Mith, Adamant axe",
+    "Chop dead tree near river (EH: toggle autobank on, stay until 45 logs banked)",
+    "Withdraw 1 log from bank if EH",
+    "Make 1 plank at sawmill",
+    "Run southwest, tan cowhide into regular leather",
+    "Buy needle and thread in General Store",
+    "Craft leather chaps",
+    "Admire beautiful logs just outside General Store (east)",
+    "Step on Ent trail (near maple trees south, wait for Ent to walk by)",
+    "Run south to Nemus Retreat",
+    "Claim Forestry kit from Forestry shop (southwest of Nemus Retreat near water)",
+    "Equip forestry kit to enable Forestry events while WCing",
+    "Pick 6 flax",
+    "Spin ball of wool and 1 bowstring"
+  ],
+  // EH/Woodsman optional
+  [
+    "Fletch headless arrows until 20 Fletching",
+    "Chop oak south until 60 oak logs banked. Burn 1 oak log, fletch 1 oak shortbow, fletch 25 oak stocks, decorate oak totem (5 oaks)",
+    "Chop willows until 100 burn task done, then toggle Woodsman burn off and bank 56 willows: 1 willow shortbow, 50 willow longbows, decorate willow totem (5 willows)",
+    "Finish 1,000 arrow shafts with extra oaks/willows",
+    "Chop 50 Maple logs (burn 25, bank 25)",
+    "Fletch 25 Maple longbow (u)",
+    "Complete Vale totem miniquest — bring 5 oak, 5 willow, 5 maple logs",
+    "Deposit all; withdraw coins, axe, 2 bird snares, green cape, steel mace"
+  ],
+  // Tal Teklan
+  [
+    "Take rowboat south to Tal Teklan",
+    "Run north to rune shop — buy 5 of each elemental rune pack, 5 mind rune packs, 5 cosmics, 75 natures, 1 chaos pack, 1 death rune",
+    "Low alch anything for Magic xp",
+    "Run west and buy purple dye; dye cape purple",
+    "Run west and Dance near Bards on the dock",
+    "Run southeast to ranged shop — buy 10 iron arrows, shortbow",
+    "Run to bank, deposit 5 nature runes",
+    "Run east out of Tal Teklan, kill frog near Doom dungeon shortcut (shoot 6+ iron arrows)",
+    "Cut any regular tree"
+  ],
+  // Bird catching
+  [
+    "Run north across bridge then east to Crimson Swifts. Catch 8 (16 if not Woodsman)",
+    "Run west across bridge then southwest to Tropical Wagtails. Catch 15"
+  ],
+  // Kastori
+  [
+    "Take rowboat near Tal Teklan to Kastori",
+    "Run southwest to fishing shop — buy small net, fishing rod, fly fishing rod, harpoon, lobster pot, 50 bait, fill inv with raw sardines",
+    "Cook sardines at range to the west (buy more if you didn't get 5 cooked)",
+    "Run southwest, fish shrimp until 10+ Fishing (EH: toggle autobank off until several raw shrimp in inv, then back on; catch 1 if already lvl 10)",
+    "Bait fish for Herring until 15 (catch 1 if already 15)",
+    "Net fish for Anchovy until 16 Fishing",
+    "Run northeast and cook shrimp",
+    "Run northeast to Dungeon icon and climb ladder",
+    "Kill imp with earth spell, pick up ashes (save them)",
+    "Run north to Statue of Ates and pet Caique (bird on a rock)",
+    "Run north — observe gemstone crab burrow. Get 20 Attack on crab (steel mace), then train Magic on defensive until burrow (get at least 5 Defence)"
+  ],
+  // Gloomthorn & Yama's Lair
+  [
+    "Take closest rowboat to Gloomthorn",
+    "Run east to Mons Gratia, kill icefiend (fire spells)",
+    "Run southeast to Quetzacalli gorge, kill 5 rabbits with mace, bury bones",
+    "Home teleport to Yama's lair, bury ashes",
+    "Hop 666 hoppy stones",
+    "Return to Civitas Illa Fortis"
+  ],
+  // Aldarin round 2
+  [
+    "Quetzal to Aldarin, run north to bank, equip tyras helm",
+    "Deposit all, withdraw coins, chisel",
+    "Run north to POH portal, enter build mode",
+    "Build cheapest room",
+    "Cut rubies at Gem shop. Goal: 70 Crafting (can leave at 60). ~400k gp profit"
+  ],
+  // Cam Torum & back to Varlamore
+  [
+    "Take boat to Sunset Coast",
+    "Run north to helmet shop — buy bronze and addy full helms",
+    "Run southeast to fishing shop — buy raw fish for cooking tasks: 50 tuna, 100 swordfish",
+    "Run north to Cam Torum",
+    "Buy 1 vial of water pack, pestle and mortar, 1 eye of newt pack at herb shop",
+    "Buy Steel, Mith, Adamant, Rune pickaxe from mining shop (buy steel/rune if Barbarian)",
+    "Get haircut in building to the east — model after Faux (Samurai, Maroon)",
+    "Trim beard (clean shaven)",
+    "Run to rune shop — buy 50 law runes, 500 natures, 100 death runes (more if extra gp), extra elementals if needed",
+    "Low alch runes/junk for Magic xp",
+    "Run east to bank — deposit herblore supplies (keep offensive mage spells, bronze/steel/mith/addy/rune pickaxe); withdraw big net",
+    "Run to pub, buy 5 jugs of wine",
+    "League menu tele to Varlamore",
+    "Run west to blacksmith — buy addy plate/legs, bronze plate/legs, mith spear, steel plate, iron dagger",
+    "Equip steel platebody, full bronze, iron dagger, mith spear",
+    "Low alch steel platebody",
+    "Run south to bank — deposit addy/bronze/steel platebody, iron dagger; withdraw 15 pineapples, bucket, chaos runes (Wind Bolt fine), big net, fill rest with jugs of wine. Equip mith spear"
+  ],
+  // Civitas farming/mining/combat
+  [
+    "Run northwest to nearby dungeon icon, go downstairs, kill Guard",
+    "Go upstairs, run to western Civitas wall, then north to other dungeon icon",
+    "Go down ladder, run northwest, up ladder, kill thief",
+    "Run south, milk buffalo",
+    "Run south, kill buffalo",
+    "Go into house east of allotments, churn butter",
+    "Pick up potato southwest, bake in previous house, add butter",
+    "Put 15 pineapples in compost bin, close lid",
+    "Pickpocket farmer until 3 potato seeds",
+    "Buy rake from Harminia",
+    "Rake allotment patch, plant potatoes, buy 2 compost from farmer, protect potato patch",
+    "Run west, safespot dire wolf over plants",
+    "Run southwest, kill scorpion with mith spear",
+    "Mine 6+ tin ore, 1+ copper ore (stay until 15 Mining)",
+    "Run southeast to Jaguars (east of Sunset Coast) — defeat without taking damage",
+    "Run southeast and kill a hill giant (Demonic Pact point)"
+  ],
+  // Stonecutter Outpost
+  [
+    "Run far east to Stonecutter Outpost",
+    "Mine 1 clay, 50 iron, 20 silver, 2 coal, 3 gold, 50 mithril ore (extra iron to lvl 55 for mithril)",
+    "Run east to coast, big net fish for 20 Mackerel and 10 Cod",
+    "Run northwest to Oryx (NW of hunter icon). Kill with melee (mage until last hit to speed up)"
+  ],
+  // Civitas smithing & thieving
+  [
+    "Run north to Civitas crafting shop — buy tiara mould, ring mould, amulet mould",
+    "Go upstairs and check for soft clay (1 min respawn). Take if there, otherwise take bucket of water and withdraw clay",
+    "Go downstairs, make anything on potter's wheel, then fire at pottery oven",
+    "Withdraw 150 arrow shafts, 150 feathers; make 150 headless arrows (unless made earlier)",
+    "At furnace north: make 1 Bronze bar, 15 Iron bars",
+    "Run northwest to anvil and smith 150 iron arrowtips",
+    "Run back to furnace and make 150 iron arrows on the way",
+    "Smelt 20 silver bars, make 20 silver tiaras",
+    "Deposit all, withdraw coins, dramen staff, jugs of wine. Buy extra wine at bar for thieving training",
+    "Pickpocket Farmer south of Varlamore to 36 Thieving",
+    "Run southwest to fairy ring, tele to Zanaris",
+    "Buy Slayer staff (for Death's coffers task) and anti-dragon shield (wear shield)"
+  ],
+  // Puro Puro
+  [
+    "Enter Puro Puro in wheat field (skip if Hunter < 17)",
+    "Claim butterfly net from Elnock Inquisitor (can drop jugs of wine)",
+    "Catch 50 implings in Puro Puro (spawn camp 1 baby/young impling spawn)"
+  ],
+  // Aldarin thieving & magic
+  [
+    "Teleport to Aldarin (CKQ)",
+    "Run to Ruby Harvests west, catch 1",
+    "Go upstairs in house northeast of Ruby Harvests — lockpick chests until 2 gold bars and 40+ Thieving (keep uncut diamonds, gold bars, blessed bone shards, desirable seeds)",
+    "After 40 Thieving / 2 gold bars, league menu tele to Varlamore",
+    "Run southeast to bank — withdraw amulet mould, ring mould, cut sapphire, cut emerald",
+    "Make Sapphire amulet and Emerald ring at furnace",
+    "Pickpocket Guards until 28 coin pouches (don't open until you have all)",
+    "Open 28 coin pouches at once",
+    "Run to southern Varlamore gate",
+    "Pickpocket Master Farmer south of Varlamore",
+    "Run east, defeat 3 chickens in 6 seconds (melee). Mage 3rd for high hit if low Str. Cheese: low all 3, run away, then engage",
+    "Run to bank, withdraw death rune, cast Earth Blast if 53 Magic",
+    "Cast Civitas tele if 54 Magic",
+    "Unlock Karamja if you haven't already"
+  ],
+  // Karamja
+  [
+    "Open league menu, teleport to Karamja",
+    "Run to Brimhaven Agility Arena, complete 10 tickets",
+    "Leave arena, buy snapdragon from Jackie",
+    "Run to Karamja Volcano, go to Tzhaar area",
+    "Safespot any Tzhaar (water spells)",
+    "Go upstairs, run to Musa Point",
+    "Pick 10 bananas",
+    "Ask Luthas for a job",
+    "Fill crate with bananas",
+    "League menu tele to Karamja or charter back to Brimhaven"
+  ],
+  // Shilo & Brimhaven
+  [
+    "Take cart to Shilo",
+    "Run north across bridge, go upstairs east, pay barkeep to sleep in Paramaya Inn (may need upstairs to trigger)",
+    "Take shortcut across river",
+    "Withdraw fly fishing rod, feathers — fish 75 trout and 1+ salmon",
+    "Withdraw food, axe, small net, coins, slayer staff",
+    "Take cart to Brimhaven, kill snake near Fruit Tree patch",
+    "Run south to Brimhaven Dungeon, enter and safespot Black Demon"
+  ],
+  // Tai Bwo Wannai & wrap-up
+  [
+    "Karamja tele on league menu",
+    "Run south to Tai Bwo Wannai",
+    "Buy machete from General Store",
+    "Speak to Murcaily to begin Tai Bwo Wannai Cleanup (near hardwood grove)",
+    "Cut dense jungle until fully depleted",
+    "Run south, catch a karambwanji",
+    "Teleport to Varlamore via league menu",
+    "Run west to Death's Office, sacrifice Slayer staff to Death",
+    "Buy buckets at General Store, fill up supercompost at farming patch west"
+  ],
+  // Hunter contracts
+  [
+    "46–57: any contracts (4–5 to reach 57)",
+    "At 57: continue Gilman tasks until Snowy Knight — DON'T complete, move to Cervus",
+    "Continue Cervus tasks until Pyre Fox — DON'T complete, move to Ornus",
+    "Continue Ornus Jerboa / Red Chin tasks until 72",
+    "Continue expert contracts until you feel like stopping (99 is quick with Woodsman)"
+  ]
+];
+
+const uls = document.querySelectorAll('ul.tasks');
+let id = 0;
+sections.forEach((tasks, i) => {
+  const ul = uls[i];
+  tasks.forEach(text => {
+    const li = document.createElement('li');
+    li.className = 'task';
+    li.dataset.id = id++;
+    li.innerHTML = `<input type="checkbox"><span class="task-text">${text}</span>`;
+    ul.appendChild(li);
+  });
+});
+
+const total = id;
+document.getElementById('total-count').textContent = total;
+
+// Persistence
+const STORAGE_KEY = 'faux_league_progress_v1';
+let hideDone = false;
+
+function load() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    document.querySelectorAll('li.task').forEach(li => {
+      if (saved.includes(li.dataset.id)) {
+        li.classList.add('done');
+        li.querySelector('input').checked = true;
+      }
+    });
+  } catch(e) {}
+  updateProgress();
+}
+
+function save() {
+  const done = [...document.querySelectorAll('li.task.done')].map(li => li.dataset.id);
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(done)); } catch(e) {}
+}
+
+function updateProgress() {
+  const done = document.querySelectorAll('li.task.done').length;
+  document.getElementById('done-count').textContent = done;
+  document.getElementById('progress-fill').style.width = (done/total*100) + '%';
+}
+
+document.querySelectorAll('li.task').forEach(li => {
+  li.addEventListener('click', e => {
+    if (e.target.tagName !== 'INPUT') {
+      const cb = li.querySelector('input');
+      cb.checked = !cb.checked;
+    }
+    li.classList.toggle('done', li.querySelector('input').checked);
+    if (hideDone && li.classList.contains('done')) li.style.display = 'none';
+    save();
+    updateProgress();
+  });
+});
+
+function resetAll() {
+  if (!confirm('Reset all progress?')) return;
+  document.querySelectorAll('li.task').forEach(li => {
+    li.classList.remove('done');
+    li.querySelector('input').checked = false;
+    li.style.display = '';
+  });
+  save();
+  updateProgress();
+}
+
+function toggleDone() {
+  hideDone = !hideDone;
+  document.querySelectorAll('li.task').forEach(li => {
+    li.style.display = (hideDone && li.classList.contains('done')) ? 'none' : '';
+  });
+}
+
+load();
+</script>
+</body>
+</html>
